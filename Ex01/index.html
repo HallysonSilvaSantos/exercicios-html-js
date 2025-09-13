@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Viagem</title>
+</head>
+<body>
+  <h2>Calculadora de Custo de Viagem</h2>
+
+  <label>Preço da diária (R$):</label>
+  <input id="precoDiaria" type="number"><br><br>
+
+  <label>Número de noites:</label>
+  <input id="numeroNoites" type="number"><br><br>
+
+  <label>Custo diário com alimentação (R$):</label>
+  <input id="custoMedio" type="number"><br><br>
+
+  <button onclick="calcular()">Calcular Gastos</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function calcular() {
+      // Pegar valores digitados
+      let diaria = Number(document.getElementById("precoDiaria").value);
+      let noites = Number(document.getElementById("numeroNoites").value);
+      let alimentacao = Number(document.getElementById("custoMedio").value);
+
+      // Fazer cálculos
+      let custoHospedagem = diaria * noites;
+      let custoAlimentacao = alimentacao * noites;
+      let custoTotal = custoHospedagem + custoAlimentacao;
+
+      // Exibir resultado na tela
+      document.getElementById("resultado").innerHTML =
+        "<p><b>Custo com Hospedagem:</b> R$ " + custoHospedagem.toFixed(2) + "</p>" +
+        "<p><b>Custo com Alimentação:</b> R$ " + custoAlimentacao.toFixed(2) + "</p>" +
+        "<p><b>Custo Total da Viagem:</b> R$ " + custoTotal.toFixed(2) + "</p>";
+    }
+  </script>
+</body>
+</html>

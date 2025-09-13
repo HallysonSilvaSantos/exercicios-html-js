@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificador de Desempenho de Vendas</title>
+</head>
+<body>
+  <h2>Verificador de Desempenho de Vendas</h2>
+
+  <label>Nome do Vendedor:</label><br>
+  <input id="nome" type="text" placeholder="Ex: Heloisa"><br><br>
+
+  <label>Total vendido no mês (R$):</label><br>
+  <input id="vendido" type="number" placeholder="Ex: 20000"><br><br>
+
+  <label>Meta do mês (R$):</label><br>
+  <input id="meta" type="number" placeholder="Ex: 10000"><br><br>
+
+  <label>Percentual de comissão (%):</label><br>
+  <input id="percentual" type="number" placeholder="Ex: 5"><br><br>
+
+  <button onclick="verificar()">Verificar Desempenho</button>
+
+  
+  <div id="resultado" style="margin-top:16px;"></div>
+
+  <script>
+    function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function verificar() {
+      const nome = (document.getElementById('nome').value || 'Vendedor').trim();
+      const vendido = Number(document.getElementById('vendido').value) || 0;
+      const meta = Number(document.getElementById('meta').value) || 0;
+      const percentual = Number(document.getElementById('percentual').value) || 0;
+
+      
+      const atingiuMeta = vendido >= meta;
+      const comissao = vendido * (percentual / 100);
+      const faltou = Math.max(meta - vendido, 0);
+
+      
+      let html = '';
+      html += `<p><strong>Relatório de Desempenho de ${nome}:</strong></p>`;
+      html += `<p><strong>Situação da Meta:</strong> ${atingiuMeta ? 'Atingida!' : 'Não Atingida'}</p>`;
+      html += `<p><strong>Valor da Comissão a Receber:</strong> ${formatBRL(comissao)}</p>`;
+      if (!atingiuMeta) {
+        html += `<p><strong>Faltou para atingir a meta:</strong> ${formatBRL(faltou)}</p>`;
+      }
+
+      document.getElementById('resultado').innerHTML = html;
+    }
+  </script>
+</body>
+</html>
